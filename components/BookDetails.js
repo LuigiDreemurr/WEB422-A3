@@ -1,30 +1,33 @@
-import {Container, Row, Col, Button} from 'react-bootstrap'
+import { Container, Row, Col, Button } from 'react-bootstrap'
 import { useAtom } from 'jotai';
 import { favouritesAtom } from '@/store';
 import { useState, useEffect } from 'react';
+import { addToFavourites, removeFromFavourites } from "@/lib/userData";
 
 export default function BookDetails({ book, workId, showFavouriteBtn = true })
 {
 
     const [favouritesList, setFavouritesList] = useAtom(favouritesAtom);
-    const [showAdded, setShowAdded] = useState(() => favouritesList.includes(workId));
+    const [showAdded, setShowAdded] = useState(() => {false});//favouritesList.includes(workId));
     useEffect(() => 
         {
-            setShowAdded(favouritesList.includes(workId));
+            setShowAdded(favouritesList?.includes(workId));
         }, [favouritesList, workId]
     );
 
-    const favouritesClicked = () => 
+    const favouritesClicked = async () => 
     {
         if (showAdded) 
         {
-          setFavouritesList(current => current.filter(fav => fav !== workId));
-          setShowAdded(false);
+            //setFavouritesList(current => current.filter(fav => fav !== workId));
+            //setShowAdded(false);
+            setFavouritesList(await removeFromFavourites(workId));
         } 
         else 
         {
-          setFavouritesList(current => [...current, workId]);
-          setShowAdded(true);
+            //setFavouritesList(current => [...current, workId]);
+            //setShowAdded(true);
+            setFavouritesList(await addToFavourites(workId));
         }
     };
 

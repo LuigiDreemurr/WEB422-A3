@@ -8,6 +8,9 @@ export default function Favourites()
 {
   const [favouritesList] = useAtom(favouritesAtom);
 
+  if (!favouritesList) 
+    return null;
+
   if (favouritesList.length > 0) 
   {
     return (

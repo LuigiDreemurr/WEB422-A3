@@ -2,6 +2,7 @@ import "@/styles/globals.css";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Layout from '@/components/Layout';
 import { SWRConfig } from 'swr';
+import RouteGuard from '@/components/RouteGuard';
 
 //const fetcher = (url) => fetch(url).then((res) => res.json()); 
 const fetcher = async (...args) => 
@@ -17,10 +18,12 @@ const fetcher = async (...args) =>
 export default function App({ Component, pageProps }) 
 {
   return (
-    <SWRConfig value={{ fetcher }}>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
-    </SWRConfig>
+    <RouteGuard>
+      <SWRConfig value={{ fetcher }}>
+        <Layout>
+          <Component {...pageProps} />
+        </Layout>
+      </SWRConfig>
+    </RouteGuard>
   );
 }

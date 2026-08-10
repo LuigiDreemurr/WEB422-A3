@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, Form, Alert, Button } from 'react{/* ... */}-bootstrap';
+import { Card, Form, Alert, Button } from 'react-bootstrap';
 import { authenticateUser } from '@/lib/authenticate';
 import { useRouter } from 'next/router';
 import { useAtom } from 'jotai';

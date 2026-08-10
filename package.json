@@ -4,6 +4,7 @@
   "description": "",
   "main": "server.js",
   "scripts": {
+    "dev": "next dev",
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js"
   },
@@ -11,13 +12,33 @@
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
+    "bootstrap": "^5.3.8",
+    "cors": "^2.8.6",
     "dotenv": "^16.4.5",
     "express": "^4.19.0",
+    "jotai": "^2.20.2",
     "jsonwebtoken": "^9.0.3",
     "jwt-decode": "^4.0.0",
     "mongoose": "^8.2.2",
+    "next": "^16.3.0",
     "passport": "^0.7.0",
-    "passport-jwt": "^4.0.1"
-  }
+    "passport-jwt": "^4.0.1",
+    "react": "^19.2.8",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.2.8",
+    "react-hook-form": "^7.85.0",
+    "swr": "^2.5.0"
+  },
+  "directories": {
+    "lib": "lib"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuigiDreemurr/WEB422-A3.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/LuigiDreemurr/WEB422-A3/issues"
+  },
+  "homepage": "https://github.com/LuigiDreemurr/WEB422-A3#readme"
 }
